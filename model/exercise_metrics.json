@@ -1,0 +1,11 @@
+{
+  "accuracy": 0.9886363636363636,
+  "precision_macro": 0.9869791666666666,
+  "recall_macro": 0.9929078014184397,
+  "f1_macro": 0.9897756643676191,
+  "classes": [
+    "push_ups",
+    "shoulder_press",
+    "squats"
+  ]
+}

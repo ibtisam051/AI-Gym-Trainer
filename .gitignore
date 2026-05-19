@@ -1,0 +1,5 @@
+node_modules
+dataset/
+*.mp4
+*.mov
+*.avi

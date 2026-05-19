@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercise Classifier</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        color: white;
+        margin: 0;
+        padding: 0;
+        font-family: "Bebas Neue", cursive;
+        background: linear-gradient(180deg, #030511 0%, #071b33 60%, #0f2549 100%);
+        min-height: 100vh;
+      }
+      header {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        left: 0;
+        z-index: 10;
+        padding: 16px 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(12px);
+      }
+      .left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .left img {
+        width: 68px;
+        height: auto;
+        object-fit: contain;
+        filter: invert(100%);
+      }
+      .left div {
+        font-size: 22px;
+      }
+      .right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .btn {
+        background-color: black;
+        color: white;
+        padding: 6px 14px;
+        margin: 0px 11px;
+        border: 2px solid gray;
+        border-radius: 15px;
+        font-size: 20px;
+        cursor: pointer;
+        font-family: "Bebas Neue", cursive;
+      }
+      .center {
+        position: relative;
+        max-width: 780px;
+        margin: 140px auto 40px;
+        padding: 28px;
+        border-radius: 22px;
+        background: rgba(8, 18, 39, 0.92);
+        box-shadow: 0 20px 80px rgba(0, 0, 0, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .hero-title {
+        font-size: 42px;
+        text-align: center;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+      }
+      .hero-subtitle {
+        text-align: center;
+        font-size: 18px;
+        color: #cad3ff;
+        margin-bottom: 24px;
+      }
+      .status-box {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        padding: 18px;
+        margin: 16px 0;
+        text-align: center;
+      }
+      .status-label {
+        font-size: 18px;
+        color: #cad3ff;
+        margin-bottom: 8px;
+      }
+      .status-value {
+        font-size: 32px;
+        color: #ffd700;
+        margin-top: 4px;
+      }
+      .file-input {
+        display: block;
+        margin: 20px auto;
+      }
+      .message {
+        font-size: 20px;
+        color: #fff;
+        text-align: center;
+        margin-top: 20px;
+      }
+      .error {
+        color: #ff6b6b;
+      }
+      .video-preview {
+        display: block;
+        max-width: 100%;
+        margin: 20px auto;
+        border: 3px solid #ffd700;
+        border-radius: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="left">
+        <img src="{{ url_for('static', filename='1133.png') }}" alt="AI Trainer logo" />
+        <div>Exercise Classifier</div>
+      </div>
+      <div class="right">
+        <a href="{{ url_for('index') }}"><button class="btn">Home</button></a>
+        <a href="./aboutUs.html"><button class="btn">About us</button></a>
+        <a href="./contactUs.html"><button class="btn">Contact us</button></a>
+      </div>
+    </header>
+
+    <div class="center">
+      <div class="hero-title">Exercise Classifier</div>
+      <div class="hero-subtitle">Upload a workout video and the model will predict which exercise it contains.</div>
+
+      <form action="{{ url_for('classify') }}" method="post" enctype="multipart/form-data" style="text-align: center;">
+        <input class="file-input" type="file" name="file" accept="video/*" required />
+        <button class="btn" type="submit">Classify Video</button>
+      </form>
+
+      {% if filename %}
+      <div class="status-box">
+        <div class="status-label">Uploaded File</div>
+        <div class="status-value">{{ filename }}</div>
+      </div>
+      {% endif %}
+
+      {% if prediction %}
+      <div class="status-box">
+        <div class="status-label">Predicted Exercise</div>
+        <div class="status-value">{{ prediction }}</div>
+      </div>
+      {% endif %}
+
+      {% if error %}
+      <div class="status-box error">
+        <div class="status-label">Error</div>
+        <div class="message">{{ error }}</div>
+      </div>
+      {% endif %}
+
+      <p class="message">If the model is not trained yet, run <code>python train_exercise_model.py</code> first.</p>
+    </div>
+  </body>
+</html>
